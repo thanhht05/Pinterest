@@ -56,7 +56,6 @@ def get_user_id(cookie, username):
     )
     data = response.json()
 
-    status = data["resource_response"]["status"]
     user_id = data["resource_response"]["data"]["id"]
 
     return user_id

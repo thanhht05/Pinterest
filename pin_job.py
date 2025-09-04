@@ -51,5 +51,5 @@ def get_latest_job():
 
     job_data = json_data["data"]
     print(f"[+] Job ID: {job_data['id']}")
-    print(f"[+] Link Instagram: {job_data['link']}")
+    print(f"[+] Link pinterest: {job_data['link']}")
     return job_data

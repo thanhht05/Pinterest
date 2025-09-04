@@ -6,6 +6,7 @@ from pin_job import get_latest_job
 from color import GREEN, RESET, RED, BLUE
 from follow_api import follow, get_user_id
 from api_golike import complete_job, skip_job
+from like_job import like
 
 
 def main():
@@ -25,8 +26,6 @@ def main():
             time.sleep(5)
             continue
 
-        print("URL:", job_data["link"])
-
         # Lấy username từ link Pinterest
         match = re.findall(
             r"https?://(?:www\.)?pinterest\.com/([^/]+)/?", job_data["link"]
@@ -41,12 +40,15 @@ def main():
             continue
 
         # Thực hiện follow
-        print("[*] Đợi 5 giây trước khi follow..", end="", flush=True)
-        for j in range(5):
+        print("[*] Đợi 7 giây trước khi follow/like..", end="", flush=True)
+        for j in range(7):
             print(".", end="", flush=True)
             time.sleep(1)
         print()
-        success = follow(user_id, cookie, username)
+        if "/pin/" in job_data["link"]:
+            success = like(cookie, job_data)
+        else:
+            success = follow(user_id, cookie, username)
         if success:
             if complete_job(job_data):
                 total_price += job_data.get("price_after_cost", 0)
@@ -64,8 +66,8 @@ def main():
         )
 
         # Delay trước khi chạy job tiếp theo
-        print("[*] Đợi 5 giây trước khi job tiếp theo...", end="", flush=True)
-        for j in range(5):
+        print("[*] Đợi 10 giây trước khi job tiếp theo...", end="", flush=True)
+        for j in range(10):
             print(".", end="", flush=True)
             time.sleep(1)
         print(" ✅")
